@@ -1,0 +1,185 @@
+/* ===== 1. COLORES, LETRAS Y BASE =====
+   Cambia aquí los colores del sitio (modo claro y oscuro). */
+:root{
+  --bg:#f4f5f6; --surface:#ffffff; --ink:#1c1d21; --muted:#62656c; --line:#e1e3e6;
+  --accent:#9c222b; --accent-ink:#ffffff; --accent-soft:#f2e6e7; --band:#141517; --band-ink:#eceef0; --band-muted:#a4a8b0;
+  --wa:#1f7a4d; --shadow:0 1px 2px rgba(20,21,23,.05),0 8px 28px rgba(20,21,23,.06);
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif; --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1012; --surface:#17181b; --ink:#eceef0; --muted:#9b9fa7; --line:#2a2c31;
+  --accent:#d65862; --accent-ink:#141517; --accent-soft:#2a1b1d; --band:#0a0a0b; --band-ink:#eceef0; --band-muted:#9b9fa7;
+  --wa:#3aa974; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 28px rgba(0,0,0,.35); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1012; --surface:#17181b; --ink:#eceef0; --muted:#9b9fa7; --line:#2a2c31;
+  --accent:#d65862; --accent-ink:#141517; --accent-soft:#2a1b1d; --band:#0a0a0b; --band-ink:#eceef0; --band-muted:#9b9fa7;
+  --wa:#3aa974; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 28px rgba(0,0,0,.35); color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:30}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.12;margin:0;text-wrap:balance;letter-spacing:.005em}
+h2{font-size:clamp(2rem,4.4vw,2.9rem)}
+h3{font-size:1.45rem}
+p{margin:0}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:.9rem}
+section{padding-block:clamp(56px,8vw,104px)}
+.lead{color:var(--muted);max-width:60ch}
+.sechead{display:grid;gap:.2rem;margin-bottom:clamp(28px,4vw,48px)}
+.sechead .lead{margin-top:.9rem}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+
+/* ===== 2. ENCABEZADO Y NAVEGACIÓN ===== */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:20px;min-height:68px;flex-wrap:wrap;padding-block:8px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.brand svg{flex:none}
+.logo{width:46px;height:46px;border-radius:50%;display:block;flex:none}
+.brand b{font-family:var(--serif);font-size:1.5rem;letter-spacing:.04em;font-weight:700;line-height:1}
+.brand small{display:block;font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-top:4px;font-family:var(--sans);font-weight:500}
+nav{display:flex;gap:26px;flex-wrap:wrap}
+nav a{text-decoration:none;font-size:.92rem;color:var(--muted);padding-block:6px;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+nav a:hover{color:var(--ink);border-color:var(--accent)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:.8rem 1.35rem;border-radius:999px;font:500 .95rem var(--sans);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .2s,background .2s,border-color .2s;line-height:1.2}
+.btn:hover{transform:translateY(-1px)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-main{background:var(--accent);color:var(--accent-ink)}
+.btn-line{border-color:var(--line);background:var(--surface);color:var(--ink)}
+.btn-line:hover{border-color:var(--accent)}
+.btn-sm{padding:.55rem 1rem;font-size:.88rem}
+@media (max-width:640px){header .btn-wa{display:none}}
+@media (max-width:860px){.bar{gap:6px 16px}nav{order:3;width:100%;gap:22px;overflow-x:auto;padding-bottom:6px;flex-wrap:nowrap;white-space:nowrap}}
+
+
+/* ===== 3. INICIO (HERO) ===== */
+.hero{padding-block:clamp(40px,6vw,84px)}
+.hero .wrap{display:grid;grid-template-columns:1.02fr 1fr;gap:clamp(28px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(2.7rem,6.4vw,4.6rem);margin-bottom:1.2rem}
+.hero h1 em{font-style:italic;color:var(--accent);font-weight:600}
+.hero .lead{font-size:1.08rem}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:2rem}
+.shot{position:relative;aspect-ratio:1430/839;margin-right:-2%}
+.shot::before{content:"";position:absolute;inset:6% 0 0;background:radial-gradient(closest-side,color-mix(in srgb,var(--ink) 16%,transparent),transparent 78%);z-index:0}
+.shot img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 18px 24px rgba(0,0,0,.18))}
+.badge{position:absolute;left:50%;transform:translateX(-50%);bottom:2%;z-index:2;display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.95);color:#1c1d21;border-radius:999px;padding:.5rem 1rem .5rem .6rem;font-size:.82rem;font-weight:600;letter-spacing:.02em;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.badge svg{width:26px;height:26px}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.shot{margin-right:0}}
+
+
+/* ===== 4. FRANJA DE VENTAJAS ===== */
+.strip{padding-block:0}
+.strip ul{list-style:none;margin:0;padding:22px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;border-block:1px solid var(--line)}
+.strip li{display:flex;align-items:center;gap:12px;font-size:.92rem;font-weight:500}
+.strip svg{width:26px;height:26px;color:var(--accent);flex:none}
+@media (max-width:860px){.strip ul{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.strip ul{grid-template-columns:1fr}}
+
+
+/* ===== 5. SERVICIOS ===== */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#111}
+.card div{padding:20px 22px 24px;display:grid;gap:8px}
+.card p{color:var(--muted);font-size:.95rem}
+@media (max-width:900px){.cards{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.cards{grid-template-columns:1fr}}
+.lists{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:26px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.lists div{padding:26px 28px}
+.lists div+div{border-left:1px solid var(--line)}
+.lists h3{font-size:1.3rem;margin-bottom:12px}
+.lists ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;color:var(--muted);font-size:.95rem}
+.lists li{display:flex;gap:10px}
+.lists li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent);margin-top:.7em;flex:none}
+@media (max-width:760px){.lists{grid-template-columns:1fr}.lists div+div{border-left:0;border-top:1px solid var(--line)}}
+
+
+/* ===== 6. ESPECIALISTAS MERCEDES-BENZ ===== */
+.band{background:var(--band);color:var(--band-ink)}
+.band .eyebrow{color:#e08a92}
+.band .lead{color:var(--band-muted)}
+.mb{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.mb h2{margin-bottom:1rem}
+.star{width:78px;height:78px;margin-bottom:22px;color:#e9eaec}
+.tiles{display:grid;gap:12px}
+.tiles div{border:1px solid #2b2d32;border-radius:14px;padding:18px 22px;display:grid;gap:2px}
+.tiles b{font-family:var(--serif);font-size:1.4rem;font-weight:600}
+.tiles span{color:var(--band-muted);font-size:.92rem}
+@media (max-width:860px){.mb{grid-template-columns:1fr}}
+
+
+/* ===== 7. QUIÉNES SOMOS, MISIÓN Y VISIÓN ===== */
+.about{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,5vw,72px);align-items:start}
+.about .lead+.lead{margin-top:1rem}
+.mv{display:grid;gap:16px}
+.mv article{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px 28px}
+.mv h3{margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.mv h3::before{content:"";width:22px;height:1px;background:var(--accent)}
+.mv p{color:var(--muted);font-size:.97rem}
+.values{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.values span{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:.4rem 1rem;font-size:.86rem;color:var(--muted)}
+@media (max-width:860px){.about{grid-template-columns:1fr}}
+
+
+/* ===== 8. POR QUÉ ELEGIRNOS Y PROCESO ===== */
+.alt{background:var(--surface);border-block:1px solid var(--line)}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 34px}
+.why div{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:start}
+.why svg{width:30px;height:30px;color:var(--accent);grid-row:span 2;margin-top:3px}
+.why b{font-weight:600}
+.why p{color:var(--muted);font-size:.93rem}
+@media (max-width:860px){.why{grid-template-columns:1fr 1fr}}
+@media (max-width:540px){.why{grid-template-columns:1fr}}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:s}
+.steps li{counter-increment:s;border-top:1px solid var(--line);padding-top:18px}
+.steps li::before{content:counter(s,decimal-leading-zero);font-family:var(--serif);font-size:1.7rem;color:var(--accent);display:block;margin-bottom:6px}
+.steps b{display:block;margin-bottom:4px}
+.steps p{color:var(--muted);font-size:.93rem}
+@media (max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.steps{grid-template-columns:1fr}}
+
+
+/* ===== 9. AGENDA TU CITA ===== */
+.book{text-align:center;padding-block:clamp(56px,7vw,88px)}
+.book h2{margin-bottom:.9rem}
+.book .lead{margin-inline:auto}
+.book .cta{justify-content:center}
+
+
+/* ===== 10. CONTACTO ===== */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px 30px;display:grid;gap:22px;align-content:start}
+.row{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:start}
+.row svg{width:22px;height:22px;color:var(--accent);margin-top:3px;grid-row:span 3}
+.row small{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.row p{font-size:1.02rem;overflow-wrap:anywhere}
+.row .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.phone{font-variant-numeric:tabular-nums;font-weight:500}
+.big-logo{width:min(260px,70%);height:auto;border-radius:50%;margin:10px auto 0;display:block;box-shadow:var(--shadow)}
+.social{display:flex;gap:12px;flex-wrap:wrap}
+.social a{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:.55rem 1.1rem;text-decoration:none;font-size:.92rem;transition:border-color .2s}
+.social a:hover{border-color:var(--accent)}
+.social svg{width:18px;height:18px}
+@media (max-width:860px){.contact{grid-template-columns:1fr}}
+
+
+/* ===== 11. PIE DE PÁGINA ===== */
+footer{background:var(--band);color:var(--band-ink);padding-block:44px}
+.foot{display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between}
+.foot img{width:76px;height:76px;border-radius:50%;display:block;flex:none}
+.fb{display:flex;align-items:center;gap:16px}
+.fb b{font-family:var(--serif);font-size:1.35rem;display:block;font-weight:600}
+.fb span{color:var(--band-muted);font-size:.88rem}
+.foot .social a{border-color:#2b2d32;color:var(--band-ink)}
+.copy{margin-top:26px;padding-top:20px;border-top:1px solid #24262a;color:var(--band-muted);font-size:.82rem}
+
+
+/* ===== 12. BOTÓN FLOTANTE DE WHATSAPP ===== */
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;width:56px;height:56px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .2s}
+.fab:hover{transform:scale(1.06)}
+.fab svg{width:28px;height:28px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
